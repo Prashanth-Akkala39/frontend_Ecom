@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Product Showcase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">MyShop</div>
+    <input type="text" id="searchBox" placeholder="Search for products..." onkeyup="searchProducts()">
+    <div class="nav-links">
+      <button class="active" onclick="filterProducts('all')">All</button>
+      <button onclick="filterProducts('clothing')">Clothing</button>
+      <button onclick="filterProducts('footwear')">Footwear</button>
+      <button onclick="filterProducts('electronics')">Electronics</button>
+      <button onclick="filterProducts('accessories')">Accessories</button>
+    </div>
+  </nav>
+
+  <!-- Product gallery -->
+  <div class="gallery" id="productGallery">
+
+    <!-- Clothing -->
+    <div class="product" data-category="clothing" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg" alt="Nike Shoes">
+      <h3>Nike Sports Shoes</h3>
+      <p class="brand">Nike</p>
+      <p class="price">$30 <span class="old-price">$40</span></p>
+      <p class="rating">⭐⭐⭐⭐☆ (120)</p>
+    </div>
+
+    <div class="product" data-category="clothing" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg" alt="Levi T-Shirt">
+      <h3>Levi’s Blue T-Shirt </h3>
+      <p class="brand">Levi’s</p>
+      <p class="price">$55 <span class="old-price">$70</span></p>
+      <p class="rating">⭐⭐⭐⭐⭐ (95)</p>
+    </div>
+
+    <!-- Footwear -->
+    <div class="product" data-category="footwear" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/19090/pexels-photo.jpg" alt="Puma Shoes">
+      <h3>Puma Running Shoes</h3>
+      <p class="brand">Puma</p>
+      <p class="price">$80 <span class="old-price">$100</span></p>
+      <p class="rating">⭐⭐⭐⭐☆ (210)</p>
+    </div>
+
+    <div class="product" data-category="footwear" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/267202/pexels-photo-267202.jpeg" alt="Adidas Shoes">
+      <h3>Adidas Sneakers</h3>
+      <p class="brand">Adidas</p>
+      <p class="price">$95 <span class="old-price">$120</span></p>
+      <p class="rating">⭐⭐⭐⭐⭐ (180)</p>
+    </div>
+
+    <!-- Electronics -->
+    <div class="product" data-category="electronics" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg" alt="iPhone">
+      <h3>Apple iPhone 14</h3>
+      <p class="brand">Apple</p>
+      <p class="price">$999 <span class="old-price">$1099</span></p>
+      <p class="rating">⭐⭐⭐⭐⭐ (320)</p>
+    </div>
+
+    <div class="product" data-category="electronics" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/572056/pexels-photo-572056.jpeg" alt="Samsung TV">
+      <h3>Samsung Smart TV 55”</h3>
+      <p class="brand">Samsung</p>
+      <p class="price">$600 <span class="old-price">$750</span></p>
+      <p class="rating">⭐⭐⭐⭐☆ (150)</p>
+    </div>
+
+    <div class="product" data-category="electronics" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/590414/pexels-photo-590414.jpeg" alt="Bose Headphones">
+      <h3>Bose Headphones</h3>
+      <p class="brand">Bose</p>
+      <p class="price">$250 <span class="old-price">$300</span></p>
+      <p class="rating">⭐⭐⭐⭐⭐ (200)</p>
+    </div>
+
+    <div class="product" data-category="electronics" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg" alt="HP Laptop">
+      <h3>HP Pavilion Laptop</h3>
+      <p class="brand">HP</p>
+      <p class="price">$700 <span class="old-price">$850</span></p>
+      <p class="rating">⭐⭐⭐⭐☆ (175)</p>
+    </div>
+
+    <!-- Accessories -->
+    <div class="product" data-category="accessories" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg" alt="Fossil Watch">
+      <h3>Fossil Men’s Watch</h3>
+      <p class="brand">Fossil</p>
+      <p class="price">$150 <span class="old-price">$180</span></p>
+      <p class="rating">⭐⭐⭐⭐⭐ (140)</p>
+    </div>
+
+    <div class="product" data-category="accessories" onclick="openModal(this)">
+      <img src="https://images.pexels.com/photos/46710/pexels-photo-46710.jpeg" alt="Ray-Ban Sunglasses">
+      <h3>Ray-Ban Sunglasses</h3>
+      <p class="brand">Ray-Ban</p>
+      <p class="price">$120 <span class="old-price">$150</span></p>
+      <p class="rating">⭐⭐⭐⭐☆ (220)</p>
+    </div>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalImage" src="" alt="">
+      <h3 id="modalTitle"></h3>
+      <p id="modalPrice" class="price"></p>
+      <button class="buy-btn">Add to Cart</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
